@@ -1,11 +1,13 @@
 import { NotraSiteContent } from "@usenotra/sdk/sites";
 
+export const NOTRA_SITE = process.env.NOTRA_SITE_ORIGIN || "https://loomwell-headless.notra.site";
+
+// Every response is cached for 60 seconds and tagged "notra", so
+// app/api/notra/route.ts can expire all of it when you publish.
 export const notra = new NotraSiteContent({
-  site: process.env.NOTRA_SITE_ORIGIN || "https://loomwell-headless.notra.site",
-  key: process.env.NOTRA_CONTENT_KEY!,
-  // Every response is cached for 60 seconds and tagged "notra", so
-  // app/api/notra/route.ts can expire all of it when you publish.
-  init: { next: { revalidate: 60, tags: ["notra"] } } as RequestInit,
+  site: NOTRA_SITE,
+  key: process.env.NOTRA_CONTENT_KEY,
+  init: { next: { revalidate: 60, tags: ["notra"] } },
 });
 
 // This app's own address. Set the same origin as Frontend address in Notra,

@@ -6,6 +6,9 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },
+  "dependencies": {
+    "@usenotra/sdk": "file:/Users/janburzinski/.capy/work/sdk-2.5.0/usenotra-sdk-2.5.0.tgz"
+  },
   "devDependencies": {
     "wrangler": "4.151.2"
   }

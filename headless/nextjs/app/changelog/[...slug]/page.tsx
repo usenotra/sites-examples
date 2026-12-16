@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { entryJsonLd, entryMetadata } from "@usenotra/sdk/sites";
 
 import { EntryBody } from "@/components/entry-body";
-import { JsonLd } from "@/components/json-ld";
-import { getEntry } from "@/lib/entries";
-import { entryMetadata } from "@/lib/metadata";
-import { formatDate } from "@/lib/notra";
+import { formatDate, notra } from "@/lib/notra";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
@@ -17,12 +15,12 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const entry = await getEntry("changelog", (await params).slug);
+  const entry = await notra.entryAt("changelog", (await params).slug);
   return entry ? entryMetadata(entry) : {};
 }
 
 export default async function Release({ params }: Props) {
-  const entry = await getEntry("changelog", (await params).slug);
+  const entry = await notra.entryAt("changelog", (await params).slug);
   if (!entry) {
     notFound();
   }
@@ -39,7 +37,7 @@ export default async function Release({ params }: Props) {
         <h1>{entry.title}</h1>
       </header>
       <EntryBody html={entry.html} />
-      <JsonLd data={entry.seo.jsonLd} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: entryJsonLd(entry) }} />
     </article>
   );
 }

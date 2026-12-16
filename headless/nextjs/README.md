@@ -30,8 +30,8 @@ Open http://localhost:3000/blog. `next build` already reads your posts, so set `
 
 - **[`lib/notra.ts`](./lib/notra.ts)** creates one `NotraSiteContent` client with `init: { next: { revalidate: 60, tags: ["notra"] } }`. Every request the SDK makes is cached by Next.js for 60 seconds and tagged `notra`.
 - **Pages render on demand and stay cached.** `/blog` and `/changelog` are prerendered at build time. Posts, releases, tag, author and page routes return an empty `generateStaticParams`, so each renders on its first visit and is cached like the requests inside it.
-- **[`app/api/notra/route.ts`](./app/api/notra/route.ts)** receives the webhook, checks the signature over the raw body and calls `revalidateTag("notra", { expire: 0 })`. The next request for any page, list or the sitemap fetches fresh content. It's the handler from the [webhook docs](https://usenotra.com/docs/sites/headless/webhooks#handle-it-in-next-js), unchanged. It expires the whole tag, because a new post also changes the index, tag pages, author pages, the changelog and the sitemap.
-- **Posts** live in [`app/blog/[...slug]/page.tsx`](./app/blog/[...slug]/page.tsx). Slugs are file paths like `2026/launch`, so the route is a catch-all, and a translation lives below its language, like `/blog/de/2026/launch` ([`lib/entries.ts`](./lib/entries.ts)). Each post shows its tags, authors with avatars and author pages, date, reading time, cover image and a table of contents from `entry.headings`.
+- **[`app/api/notra/route.ts`](./app/api/notra/route.ts)** receives the webhook, checks it with `verifyWebhook` and calls `revalidateTag("notra", { expire: 0 })`. The next request for any page, list or the sitemap fetches fresh content. It's the handler from the [webhook docs](https://usenotra.com/docs/sites/headless/webhooks#handle-it-in-next-js), unchanged. It expires the whole tag, because a new post also changes the index, tag pages, author pages, the changelog and the sitemap.
+- **Posts** live in [`app/blog/[...slug]/page.tsx`](./app/blog/[...slug]/page.tsx). Slugs are file paths like `2026/launch`, so the route is a catch-all, and a translation lives below its language, like `/blog/de/2026/launch` (`notra.entryAt`). Each post shows its tags, authors with avatars and author pages, date, reading time, cover image and a table of contents from `entry.headings`.
 - **Lists** paginate with `/blog/page/2`, filter by tag at `/blog/tags/<slug>` and by author at `/blog/author/<id>`. The changelog shows each release in full.
 - **AI agents**: [`proxy.ts`](./proxy.ts) uses `createSiteAgentProxy` so `/blog/llms.txt`, `/blog/launch.md`, agent search and `Accept: text/markdown` requests get the Notra site's Markdown, like on a hosted site. Browsers never reach it. See [Serve AI agents from your frontend](https://usenotra.com/docs/sites/headless/frontend#serve-ai-agents-from-your-frontend).
 - **Errors**: [`app/error.tsx`](./app/error.tsx) offers **Try again**, which calls `retry()` (Next.js 16.3 and later) to fetch the page again from the server. `reset()` would only re-render what the browser already has. A missing post or page calls `notFound()` and renders [`app/not-found.tsx`](./app/not-found.tsx).
@@ -45,7 +45,7 @@ Open http://localhost:3000/blog. `next build` already reads your posts, so set `
 Set **Frontend address** in Notra to this app's origin, like `https://www.loomwell.app`. Notra then writes every `entry.url`, `entry.alternates[].url`, `seo.canonicalUrl`, JSON-LD URL and sitemap URL on that origin, with the same paths as on the hosted site. So this app:
 
 - renders posts under the same paths, `/blog/<slug>` and `/changelog/<slug>`,
-- uses `seo.canonicalUrl` as the canonical link and `entry.url` plus `entry.alternates` for `hreflang` ([`lib/metadata.ts`](./lib/metadata.ts)), and prints `seo.jsonLd` as is,
+- turns the entry's SEO into Next.js metadata with `entryMetadata` (canonical link, `hreflang` for every translation, Open Graph, `robots`), and prints its schema.org data with `entryJsonLd`,
 - links to `new URL(entry.url).pathname`, so links also work on a preview deployment,
 - serves `/sitemap.xml` from `notra.sitemap()` ([`app/sitemap.ts`](./app/sitemap.ts)), because your Notra site doesn't serve a site-wide sitemap once a frontend address is set.
 
@@ -83,8 +83,6 @@ The route answers `401` to a request with a wrong or missing signature, a timest
 
 ```text
 lib/notra.ts                         the SDK client, cached and tagged "notra"
-lib/entries.ts                       finds a post or release by slug, translations included
-lib/metadata.ts                      entry.seo → Next.js metadata (canonical, hreflang, Open Graph)
 app/api/notra/route.ts               verifies the webhook and expires the "notra" tag
 app/blog/page.tsx                    the blog index
 app/blog/page/[page]/page.tsx        older posts

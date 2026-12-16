@@ -83,7 +83,7 @@ bun run deploy
 
 4. In Notra, open **Settings → Webhooks**, add the Worker's URL and pick `site.content.published`. Copy the signing secret into `NOTRA_WEBHOOK_SECRET`.
 
-`worker.js` only uses `fetch`, `Request`, `Response` and Web Crypto, so the same `fetch(request, env)` handler also runs as a Vercel or Netlify function, or in Deno or Bun: pass `process.env` as `env`. Delivery is at least once, so a rare duplicate event starts a second build. Hosts cancel or queue overlapping builds, so that's harmless.
+`worker.js` only uses `fetch`, `Request`, `Response` and the SDK's `verifyWebhook`, which runs on Web Crypto, so the same `fetch(request, env)` handler also runs as a Vercel or Netlify function, or in Deno or Bun: pass `process.env` as `env`. Delivery is at least once, so a rare duplicate event starts a second build. Hosts cancel or queue overlapping builds, so that's harmless.
 
 ## Deploy
 
