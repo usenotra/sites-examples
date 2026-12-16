@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from "astro";
+import Release from "../../components/Release.astro";
+import Base from "../../layouts/Base.astro";
+import { allEntries, sections } from "../../lib/notra";
+
+export const getStaticPaths = (async () => {
+  const paths = [];
+  for (const { locale, prefix } of await sections("changelog")) {
+    for (const entry of await allEntries("changelog", locale)) {
+      paths.push({ params: { slug: `${prefix}${entry.slug}` }, props: { entry } });
+    }
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+---
+
+<Base
+  title={entry.seo.title}
+  description={entry.seo.description}
+  canonical={entry.seo.canonicalUrl}
+  robots={entry.seo.robots}
+  lang={entry.locale}
+  jsonLd={entry.seo.jsonLd}
+>
+  <p class="crumb"><a class="back" href="/changelog">← Changelog</a></p>
+  <div class="releases single">
+    <Release release={entry} heading="h1" />
+  </div>
+</Base>

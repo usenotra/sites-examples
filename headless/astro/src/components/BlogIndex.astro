@@ -1,0 +1,43 @@
+---
+import type { SiteContentEntrySummary } from "@usenotra/sdk/sites";
+import PostCard from "./PostCard.astro";
+import { tags } from "../lib/notra";
+
+interface Props {
+  entries: SiteContentEntrySummary[];
+  page: number;
+  totalPages: number;
+  activeTag?: string;
+}
+
+const { entries, page, totalPages, activeTag } = Astro.props;
+const allTags = await tags();
+const href = (n: number) => (n === 1 ? "/blog" : `/blog/page/${n}`);
+---
+
+<nav class="tags" aria-label="Tags">
+  <a href="/blog" aria-current={activeTag ? undefined : "page"}>All</a>
+  {
+    allTags.map((tag) => (
+      <a href={`/blog/tags/${tag.slug}`} aria-current={activeTag === tag.slug ? "page" : undefined}>
+        {tag.name}
+      </a>
+    ))
+  }
+</nav>
+
+<div class="grid">
+  {entries.map((entry, index) => <PostCard entry={entry} lead={page === 1 && !activeTag && index === 0} />)}
+</div>
+
+{
+  totalPages > 1 && (
+    <nav class="pagination" aria-label="Pagination">
+      {page > 1 ? <a href={href(page - 1)} rel="prev">← Newer</a> : <span />}
+      <span class="meta">
+        Page {page} of {totalPages}
+      </span>
+      {page < totalPages ? <a href={href(page + 1)} rel="next">Older →</a> : <span />}
+    </nav>
+  )
+}

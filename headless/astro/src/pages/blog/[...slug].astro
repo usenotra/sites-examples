@@ -1,0 +1,95 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import { allEntries, formatDate, pathOf, sections } from "../../lib/notra";
+
+// One page per listed post in every language, at the same path as on the
+// hosted site: /blog/2026/launch, and /blog/de/2026/launch for a translation.
+// Hidden posts aren't listed; add their slugs here if you link to them.
+export const getStaticPaths = (async () => {
+  const paths = [];
+  for (const { locale, prefix } of await sections("blog")) {
+    const entries = await allEntries("blog", locale);
+    for (const entry of entries) {
+      // Up to two other posts that share a tag, newest first.
+      const related = entries
+        .filter((other) => other !== entry && other.tags.some((tag) => entry.tags.some((own) => own.slug === tag.slug)))
+        .slice(0, 2);
+      paths.push({ params: { slug: `${prefix}${entry.slug}` }, props: { entry, related } });
+    }
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { entry, related } = Astro.props;
+const { seo } = entry;
+---
+
+<Base
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonicalUrl}
+  robots={seo.robots}
+  image={seo.image?.url}
+  type={seo.openGraphType}
+  lang={entry.locale}
+  alternates={[{ locale: entry.locale, url: entry.url }, ...entry.alternates]}
+  jsonLd={seo.jsonLd}
+>
+  <article class="post">
+    <header class="post-header">
+      <a class="back" href="/blog">← Field notes</a>
+      <p class="kicker">{entry.tags.map((tag) => <a href={`/blog/tags/${tag.slug}`}>{tag.name}</a>)}</p>
+      <h1>{entry.title}</h1>
+      {entry.description && <p class="lead">{entry.description}</p>}
+      <div class="byline">
+        {
+          entry.authors.map((author) =>
+            author.avatarUrl ? (
+              <img class="avatar" src={author.avatarUrl} alt="" />
+            ) : (
+              <span class="avatar">{author.name.slice(0, 1)}</span>
+            ),
+          )
+        }
+        <div>
+          <p class="byline-names">{entry.authors.map((author) => author.name).join(" & ") || "Kestrel team"}</p>
+          <p class="meta">
+            <time datetime={entry.publishedAt}>{formatDate(entry.publishedAt)}</time>
+            {entry.updatedAt && <span>Updated {formatDate(entry.updatedAt)}</span>}
+            <span>{entry.readingTimeMinutes} min read</span>
+          </p>
+        </div>
+      </div>
+    </header>
+    {entry.image && <img class="cover" src={entry.image.url} alt={entry.image.alt ?? ""} />}
+    <div class="prose post-body" set:html={entry.html} />
+    {
+      entry.alternates.length > 0 && (
+        <p class="alternates">
+          Read in:
+          {entry.alternates.map((alternate) => (
+            <a href={pathOf(alternate.url)} hreflang={alternate.locale}>
+              {new Intl.DisplayNames(["en"], { type: "language" }).of(alternate.locale)}
+            </a>
+          ))}
+        </p>
+      )
+    }
+  </article>
+  {
+    related.length > 0 && (
+      <aside class="related">
+        <h2>Keep reading</h2>
+        <ul>
+          {related.map((item) => (
+            <li>
+              <a href={pathOf(item.url)}>{item.title}</a>
+              <span class="meta">{formatDate(item.publishedAt)}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )
+  }
+</Base>

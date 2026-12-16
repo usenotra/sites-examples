@@ -1,0 +1,26 @@
+---
+import type { SiteContentEntry } from "@usenotra/sdk/sites";
+import { formatDate, pathOf } from "../lib/notra";
+
+interface Props {
+  release: SiteContentEntry;
+  heading?: "h1" | "h2";
+}
+
+const { release, heading = "h2" } = Astro.props;
+const Heading = heading;
+---
+
+<article class="release" id={release.slug}>
+  <div class="release-meta">
+    <time datetime={release.publishedAt}>{formatDate(release.publishedAt)}</time>
+    {release.version && <span class="version">{release.version}</span>}
+  </div>
+  <div class="release-body">
+    <p class="release-tags">
+      {release.tags.map((tag) => <span class={`pill pill-${tag.slug}`}>{tag.name}</span>)}
+    </p>
+    <Heading>{heading === "h2" ? <a href={pathOf(release.url)}>{release.title}</a> : release.title}</Heading>
+    <div class="prose" set:html={release.html} />
+  </div>
+</article>

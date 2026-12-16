@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogIndex from "../../../components/BlogIndex.astro";
+import Base from "../../../layouts/Base.astro";
+import { allEntries, PAGE_SIZE } from "../../../lib/notra";
+
+// Page 1 is /blog. Pages 2 and up are written here at build time.
+export const getStaticPaths = (async () => {
+  const entries = await allEntries("blog");
+  const totalPages = Math.ceil(entries.length / PAGE_SIZE);
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => {
+    const page = index + 2;
+    return {
+      params: { page: String(page) },
+      props: { page, totalPages, entries: entries.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { page, totalPages, entries } = Astro.props;
+---
+
+<Base title={`Field notes, page ${page} · Kestrel`}>
+  <section class="intro">
+    <p class="eyebrow">Kestrel field notes</p>
+    <h1>Older notes</h1>
+  </section>
+  <BlogIndex entries={entries} page={page} totalPages={totalPages} />
+</Base>
