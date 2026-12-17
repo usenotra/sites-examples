@@ -7,7 +7,7 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@usenotra/sdk": "file:/Users/janburzinski/.capy/work/sdk-2.5.0/usenotra-sdk-2.5.0.tgz"
+    "@usenotra/sdk": "^2.5.0"
   },
   "devDependencies": {
     "wrangler": "4.151.2"
