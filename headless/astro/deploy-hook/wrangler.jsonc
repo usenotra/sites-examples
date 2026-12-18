@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kestrel-deploy-hook",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-01"
+  // Set the secrets with `wrangler secret put NOTRA_WEBHOOK_SECRET` and
+  // `wrangler secret put BUILD_HOOK_URL`, never in this file.
+}

@@ -1,0 +1,16 @@
+---
+import BlogIndex from "../../components/BlogIndex.astro";
+import Base from "../../layouts/Base.astro";
+import { allEntries, PAGE_SIZE } from "../../lib/notra";
+
+const entries = await allEntries("blog");
+---
+
+<Base title="Field notes · Kestrel" description="Trail notes, map craft and product news from the Kestrel team.">
+  <section class="intro">
+    <p class="eyebrow">Kestrel field notes</p>
+    <h1>Stories from the trail and the map room.</h1>
+    <p class="lead">How we draw offline maps, what we learn outdoors, and what's new in the app.</p>
+  </section>
+  <BlogIndex entries={entries.slice(0, PAGE_SIZE)} page={1} totalPages={Math.max(1, Math.ceil(entries.length / PAGE_SIZE))} />
+</Base>
