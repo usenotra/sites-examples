@@ -106,6 +106,7 @@ nav {
 
 nav a {
   color: var(--muted);
+  white-space: nowrap;
   font-size: 0.925rem;
   text-decoration: none;
 }
@@ -127,6 +128,16 @@ nav a:hover {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  nav {
+    gap: 1rem;
+  }
+
+  nav .button {
+    display: none;
+  }
 }
 
 @media (prefers-color-scheme: dark) {

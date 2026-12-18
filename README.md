@@ -54,13 +54,13 @@ On another platform, follow [Serve on a subpath](https://www.usenotra.com/docs/s
 
 To render posts with your own frontend instead, turn on the content API under **Settings → Headless** and read your published posts and changelog as JSON. Each example in [`headless/`](./headless) styles the API's HTML itself, in light and dark:
 
-| Example | Stack | Shows |
-| --- | --- | --- |
-| [`nextjs`](./headless/nextjs) | Next.js App Router, `@usenotra/sdk/sites` | Blog and changelog with ISR, a verified webhook that refreshes on publish, SEO metadata, JSON-LD, sitemap, tags, authors and pagination |
-| [`astro`](./headless/astro) | Astro, static output, `@usenotra/sdk/sites` | Blog and changelog built at build time, and a verified webhook that triggers your host's build hook |
-| [`fetch`](./headless/fetch) | `curl`, HTML and JavaScript, no SDK | Every API route with `curl`, and a browser page that renders the list and a post with a publishable key |
+| Example | Stack | Shows | Live |
+| --- | --- | --- | --- |
+| [`nextjs`](./headless/nextjs) | Next.js App Router, `@usenotra/sdk/sites` | Blog and changelog with ISR, a verified webhook that refreshes on publish, SEO metadata, JSON-LD, sitemap, tags, authors and pagination | [notra-headless-nextjs](https://notra-headless-nextjs.vercel.app/blog) |
+| [`astro`](./headless/astro) | Astro, static output, `@usenotra/sdk/sites` | Blog and changelog built at build time, and a verified webhook that triggers your host's build hook | [notra-headless-astro](https://notra-headless-astro.vercel.app/blog) |
+| [`fetch`](./headless/fetch) | `curl`, HTML and JavaScript, no SDK | Every API route with `curl`, and a browser page that renders the list and a post with a publishable key | [notra-headless-fetch](https://notra-headless-fetch.vercel.app/blog) |
 
-The SDK examples need `@usenotra/sdk` 2.5.0 or later. See the [headless quickstart](https://www.usenotra.com/docs/sites/headless/quickstart).
+The live demos read Notra's own Acme demo site. The SDK examples need `@usenotra/sdk` 2.5.0 or later. See the [headless quickstart](https://www.usenotra.com/docs/sites/headless/quickstart).
 
 ## Folder layout
 

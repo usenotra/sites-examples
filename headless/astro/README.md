@@ -8,7 +8,39 @@ astro build ──► https://kestrel-headless.notra.site/_notra/api/v1/...  ─
 Notra ── site.content.published ──► deploy-hook/worker.js ── verified ──► your host's build hook ──► astro build
 ```
 
-Needs `@usenotra/sdk` 2.5.0 or later, the first version with `@usenotra/sdk/sites`.
+**Live demo:** [notra-headless-astro.vercel.app](https://notra-headless-astro.vercel.app/blog), reading Notra's own Acme demo site.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fusenotra%2Fsites-examples%2Ftree%2Fmain%2Fheadless%2Fastro&env=NOTRA_SITE_ORIGIN,NOTRA_CONTENT_KEY,SITE_URL&envDescription=Your%20site%27s%20Notra%20address%2C%20a%20publishable%20key%20and%20this%20site%27s%20URL&envLink=https%3A%2F%2Fgithub.com%2Fusenotra%2Fsites-examples%2Ftree%2Fmain%2Fheadless%2Fastro%23environment-variables)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/usenotra/sites-examples&base=headless/astro)
+
+## The code you write
+
+```ts
+// src/lib/notra.ts
+import { NOTRA_CONTENT_KEY, NOTRA_SITE_ORIGIN } from "astro:env/server";
+import { NotraSiteContent } from "@usenotra/sdk/sites";
+
+export const notra = new NotraSiteContent({ site: NOTRA_SITE_ORIGIN, key: NOTRA_CONTENT_KEY });
+```
+
+```astro
+---
+// src/pages/blog/[...slug].astro
+import { notra } from "../../lib/notra";
+
+export async function getStaticPaths() {
+  const entries = [];
+  for await (const { slug } of notra.allEntries("blog")) {
+    entries.push({ params: { slug }, props: { entry: await notra.entry("blog", slug) } });
+  }
+  return entries;
+}
+const { entry } = Astro.props;
+---
+<article set:html={entry.html} />
+```
+
+Everything else in this folder is layout and styling. Needs `@usenotra/sdk` 2.5.0 or later, the first version with `@usenotra/sdk/sites`.
 
 **Docs:** [Headless quickstart](https://usenotra.com/docs/sites/headless/quickstart) · [Update on publish](https://usenotra.com/docs/sites/headless/webhooks) · [Caching, errors and limits](https://usenotra.com/docs/sites/headless/caching)
 

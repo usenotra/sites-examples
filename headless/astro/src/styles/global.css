@@ -103,6 +103,7 @@ nav {
 
 nav a {
   color: var(--muted);
+  white-space: nowrap;
   font-size: 0.95rem;
   text-decoration: none;
 }
@@ -120,6 +121,16 @@ nav a[aria-current="page"] {
   color: var(--bg) !important;
   font-weight: 600;
   text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  nav {
+    gap: 1rem;
+  }
+
+  nav .button {
+    display: none;
+  }
 }
 
 .footer {

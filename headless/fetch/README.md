@@ -6,6 +6,17 @@ Halyard's blog and changelog with no SDK and no framework: every route of the co
 browser ── fetch + publishable key ──► https://halyard-headless.notra.site/_notra/api/v1/...
 ```
 
+**Live demo:** [notra-headless-fetch.vercel.app](https://notra-headless-fetch.vercel.app/blog), reading Notra's own Acme demo site. The demo forwards its requests through a tiny server function so the demo key isn't in the page; your own copy can call the API straight from the browser as below.
+
+## The code you write
+
+```js
+const response = await fetch("https://acme.notra.site/_notra/api/v1/blog/entries?limit=10", {
+  headers: { Authorization: `Bearer ${NOTRA_CONTENT_KEY}` },
+});
+const { entries } = await response.json();
+```
+
 No package to install. The [TypeScript SDK](../nextjs) (`@usenotra/sdk` 2.5.0 or later) wraps the same routes if you prefer it.
 
 **Docs:** [Content API reference](https://usenotra.com/docs/sites/reference/content-api) · [Caching, errors and limits](https://usenotra.com/docs/sites/headless/caching)

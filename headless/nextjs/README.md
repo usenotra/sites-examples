@@ -8,7 +8,42 @@ www.loomwell.app/changelog/*  this app ──► https://loomwell-headless.notra
 www.loomwell.app/api/notra    ◄── site.content.published webhook from Notra
 ```
 
-Needs `@usenotra/sdk` 2.5.0 or later, the first version with `@usenotra/sdk/sites`.
+**Live demo:** [notra-headless-nextjs.vercel.app](https://notra-headless-nextjs.vercel.app/blog), reading Notra's own Acme demo site.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fusenotra%2Fsites-examples%2Ftree%2Fmain%2Fheadless%2Fnextjs&env=NOTRA_SITE_ORIGIN,NOTRA_CONTENT_KEY,NOTRA_WEBHOOK_SECRET,SITE_URL&envDescription=Your%20site%27s%20Notra%20address%2C%20a%20publishable%20key%2C%20the%20webhook%20secret%20and%20this%20app%27s%20URL&envLink=https%3A%2F%2Fgithub.com%2Fusenotra%2Fsites-examples%2Ftree%2Fmain%2Fheadless%2Fnextjs%23environment-variables)
+
+## The code you write
+
+```ts
+// lib/notra.ts
+import { NotraSiteContent } from "@usenotra/sdk/sites";
+
+export const notra = new NotraSiteContent({
+  site: process.env.NOTRA_SITE_ORIGIN,
+  key: process.env.NOTRA_CONTENT_KEY,
+  init: { next: { revalidate: 60, tags: ["notra"] } },
+});
+```
+
+```tsx
+// app/blog/[...slug]/page.tsx
+import { entryMetadata } from "@usenotra/sdk/sites";
+import { notFound } from "next/navigation";
+import { notra } from "@/lib/notra";
+
+export async function generateMetadata({ params }) {
+  const entry = await notra.entryAt("blog", (await params).slug);
+  return entry ? entryMetadata(entry) : {};
+}
+
+export default async function Post({ params }) {
+  const entry = await notra.entryAt("blog", (await params).slug);
+  if (!entry) notFound();
+  return <article dangerouslySetInnerHTML={{ __html: entry.html }} />;
+}
+```
+
+Everything else in this folder is layout and styling. Needs `@usenotra/sdk` 2.5.0 or later, the first version with `@usenotra/sdk/sites`.
 
 **Docs:** [Headless quickstart](https://usenotra.com/docs/sites/headless/quickstart) · [Update on publish](https://usenotra.com/docs/sites/headless/webhooks) · [Frontend and redirects](https://usenotra.com/docs/sites/headless/frontend)
 
