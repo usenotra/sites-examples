@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -8,8 +8,8 @@ import { SITE_URL } from "@/lib/notra";
 import "./globals.css";
 import "./prose.css";
 
-const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heading" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -19,20 +19,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <header className="header">
           <div className="shell header-inner">
             <Link className="brand" href="/blog">
-              <Image src="/logo.svg" alt="" width={28} height={28} priority />
+              <Image src="/logo.svg" alt="" width={22} height={22} priority />
               Loomwell
             </Link>
             <nav aria-label="Main">
               <Link href="/blog">Blog</Link>
               <Link href="/changelog">Changelog</Link>
-              <a className="button" href="https://usenotra.com">
-                Try Loomwell
-              </a>
             </nav>
           </div>
         </header>
@@ -40,12 +37,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="footer">
           <div className="shell footer-inner">
             <span>© 2026 Loomwell</span>
-            <nav aria-label="Footer">
-              <Link href="/blog">Blog</Link>
-              <Link href="/changelog">Changelog</Link>
-              <a href="/sitemap.xml">Sitemap</a>
-              <a href="https://usenotra.com">Content by Notra</a>
-            </nav>
+            <span>
+              Built with <a href="https://usenotra.com/docs/sites/headless/quickstart">Notra headless</a>
+            </span>
           </div>
         </footer>
       </body>

@@ -115,11 +115,9 @@
 /* Quotes */
 
 .prose blockquote {
-  padding: 0.25em 0 0.25em 1.25em;
-  border-left: 3px solid var(--prose-accent);
+  padding: 0.1em 0 0.1em 1.25em;
+  border-left: 2px solid var(--prose-accent);
   color: var(--prose-heading);
-  font-size: 1.1em;
-  font-style: italic;
 }
 
 .prose blockquote p {
@@ -137,7 +135,7 @@
 }
 
 .prose code {
-  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-family: var(--prose-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
 }
 
 .prose pre {

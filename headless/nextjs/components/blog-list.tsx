@@ -18,8 +18,12 @@ export function BlogList({
   return (
     <>
       <div className="grid">
-        {entries.map((entry) => (
-          <PostCard key={`${entry.locale}:${entry.slug}`} entry={entry} />
+        {entries.map((entry, index) => (
+          <PostCard
+            key={`${entry.locale}:${entry.slug}`}
+            entry={entry}
+            featured={index === 0 && pagination.currentPage === 1}
+          />
         ))}
       </div>
       <Pagination base={base} pagination={pagination} />

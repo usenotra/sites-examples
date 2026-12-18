@@ -41,7 +41,7 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />}
   </head>
@@ -49,13 +49,12 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
     <header class="header">
       <div class="shell header-inner">
         <a class="brand" href="/blog">
-          <img src="/logo.svg" alt="" width="28" height="28" />
+          <img src="/logo.svg" alt="" width="24" height="24" />
           Kestrel
         </a>
         <nav aria-label="Main">
           <a href="/blog" aria-current={Astro.url.pathname.startsWith("/blog") ? "page" : undefined}>Field notes</a>
           <a href="/changelog" aria-current={Astro.url.pathname.startsWith("/changelog") ? "page" : undefined}>Changelog</a>
-          <a class="button" href="https://usenotra.com">Get the app</a>
         </nav>
       </div>
     </header>
@@ -64,11 +63,8 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
     </main>
     <footer class="footer">
       <div class="shell footer-inner">
-        <span>© 2026 Kestrel · Offline trail maps</span>
-        <nav aria-label="Footer">
-          <a href="/sitemap.xml">Sitemap</a>
-          <a href="https://usenotra.com">Content by Notra</a>
-        </nav>
+        <span>© 2026 Kestrel</span>
+        <span>Built with <a href="https://usenotra.com/docs/sites/headless/quickstart">Notra headless</a></span>
       </div>
     </footer>
     <script>

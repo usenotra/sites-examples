@@ -3,15 +3,15 @@ import type { SiteContentEntrySummary } from "@usenotra/sdk/sites";
 
 import { formatDate, pathOf } from "@/lib/notra";
 
-export function PostCard({ entry }: { entry: SiteContentEntrySummary }) {
+export function PostCard({ entry, featured = false }: { entry: SiteContentEntrySummary; featured?: boolean }) {
   return (
-    <article className="card">
+    <article className={featured ? "card card-featured" : "card"}>
       <Link href={pathOf(entry.url)} className="card-link">
         <div className="card-cover">
           {entry.image ? (
             <img src={entry.image.url} alt={entry.image.alt ?? ""} loading="lazy" />
           ) : (
-            <span aria-hidden="true">{entry.title.slice(0, 1)}</span>
+            <span aria-hidden="true">{entry.tags[0]?.name ?? "Loomwell"}</span>
           )}
         </div>
         <div className="card-body">
