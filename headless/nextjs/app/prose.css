@@ -1,0 +1,676 @@
+/*
+ * Styles for the `html` field of the Notra content API. The API ships
+ * markup without CSS: Markdown elements plus the built-in components
+ * (callouts, tabs, steps, cards, accordions, code groups, updates, frames).
+ * Everything is scoped to .prose and reads the --prose-* colors below.
+ */
+
+.prose {
+  --info: #2563eb;
+  --warning: #d97706;
+  --success: #16a34a;
+  --destructive: #dc2626;
+  --muted-foreground: var(--prose-muted);
+  color: var(--prose-fg);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose {
+    --info: #60a5fa;
+    --warning: #fbbf24;
+    --success: #4ade80;
+    --destructive: #f87171;
+  }
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose :where(p, ul, ol, blockquote, pre, table, figure, details, .table-scroll) {
+  margin: 1.25em 0;
+}
+
+/* Headings */
+
+.prose :where(h2, h3, h4) {
+  color: var(--prose-heading);
+  font-family: var(--prose-heading-font, inherit);
+  line-height: 1.3;
+  scroll-margin-top: 6rem;
+  text-wrap: balance;
+}
+
+.prose h2 {
+  margin: 2.2em 0 0.7em;
+  font-size: 1.5em;
+  letter-spacing: -0.015em;
+}
+
+.prose h3 {
+  margin: 1.8em 0 0.5em;
+  font-size: 1.22em;
+}
+
+.prose h4 {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.05em;
+}
+
+/* Text */
+
+.prose a {
+  color: var(--prose-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--prose-link) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose strong {
+  color: var(--prose-heading);
+  font-weight: 600;
+}
+
+.prose hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px solid var(--prose-border);
+}
+
+/* Lists */
+
+.prose :where(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.prose li {
+  margin: 0.4em 0;
+  padding-left: 0.25em;
+}
+
+.prose li > :where(ul, ol) {
+  margin: 0.4em 0;
+}
+
+.prose :where(ul, ol) > li::marker {
+  color: var(--prose-muted);
+}
+
+.prose ol > li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quotes */
+
+.prose blockquote {
+  padding: 0.1em 0 0.1em 1.25em;
+  border-left: 2px solid var(--prose-accent);
+  color: var(--prose-heading);
+}
+
+.prose blockquote p {
+  margin: 0.5em 0;
+}
+
+/* Code */
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--prose-border);
+  border-radius: 0.375rem;
+  background: var(--prose-code-bg);
+  font-size: 0.85em;
+}
+
+.prose code {
+  font-family: var(--prose-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+}
+
+.prose pre {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--prose-border);
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* Shiki writes light colors inline and dark ones as --shiki-dark. */
+.prose pre.astro-code {
+  background-color: var(--prose-code-bg) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose .astro-code,
+  .prose .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+/* Tables */
+
+.prose .table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--prose-border);
+  border-radius: 0.75rem;
+}
+
+.prose .table-scroll table {
+  margin: 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925em;
+}
+
+.prose :where(th, td) {
+  padding: 0.6em 1em;
+  border-bottom: 1px solid var(--prose-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--prose-surface);
+  color: var(--prose-heading);
+  font-weight: 600;
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Images, figures and embeds */
+
+.prose img,
+.prose video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.prose p > img:only-child {
+  display: block;
+  margin: 0 auto;
+}
+
+.prose figure {
+  margin: 2em 0;
+}
+
+.prose figure.frame > div {
+  overflow: hidden;
+  padding: 0.5rem;
+  border: 1px solid var(--prose-border);
+  border-radius: 1rem;
+  background: var(--prose-surface);
+}
+
+.prose figure.frame :where(p) {
+  margin: 0;
+}
+
+.prose figure.frame img {
+  display: block;
+  width: 100%;
+  border-radius: 0.6rem;
+}
+
+.prose figcaption {
+  margin-top: 0.6rem;
+  color: var(--prose-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.prose video {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--prose-border);
+}
+
+.prose figure:has(> iframe) {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--prose-border);
+  border-radius: 0.75rem;
+}
+
+.prose iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Callouts: <Note>, <Tip>, <Info>, <Warning>, <Check>, <Danger>, <Callout> */
+
+.prose .callout {
+  --tone: var(--prose-muted);
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.5em 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in oklab, var(--tone) 30%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--tone) 8%, transparent);
+  font-size: 0.95em;
+  line-height: 1.65;
+}
+
+.prose .callout:has(> span[style*="--info"]) {
+  --tone: var(--info);
+}
+
+.prose .callout:has(> span[style*="--warning"]) {
+  --tone: var(--warning);
+}
+
+.prose .callout:has(> span[style*="--success"]) {
+  --tone: var(--success);
+}
+
+.prose .callout:has(> span[style*="--destructive"]) {
+  --tone: var(--destructive);
+}
+
+.prose .callout > span {
+  flex-shrink: 0;
+  padding-top: 0.3em;
+  line-height: 0;
+}
+
+.prose .callout > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.prose .callout > div > :where(p, pre) {
+  margin: 0.5em 0 0;
+}
+
+.prose .callout > div > :first-child {
+  margin-top: 0;
+}
+
+.prose [data-callout-title] {
+  color: var(--prose-heading);
+  font-weight: 600;
+}
+
+/* Tabs: without JavaScript every panel shows with its title. */
+
+.prose .tabs {
+  margin: 1.5em 0;
+  overflow: hidden;
+  border: 1px solid var(--prose-border);
+  border-radius: 0.75rem;
+}
+
+.prose .tabs [data-indicator] {
+  display: none;
+}
+
+.prose .tabs [data-tablist] {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--prose-border);
+  background: var(--prose-surface);
+}
+
+.prose .tabs [data-tablist]:not(:has(button)) {
+  display: none;
+}
+
+.prose .tabs [role="tab"] {
+  margin-bottom: -1px;
+  padding: 0.65rem 0.5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--prose-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.prose .tabs [role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--prose-accent);
+  color: var(--prose-heading);
+  font-weight: 600;
+}
+
+.prose .tabs > div:last-child {
+  padding: 1rem 1.25rem;
+  font-size: 0.95em;
+}
+
+.prose .tabs:not([data-ready]) [data-notra-tab] + [data-notra-tab] {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--prose-border);
+}
+
+.prose [data-notra-tab] > :where(p, pre) {
+  margin: 0.5em 0 0;
+}
+
+.prose [data-notra-tab] > :first-child,
+.prose [data-notra-tab-title] + * {
+  margin-top: 0;
+}
+
+.prose [data-notra-tab-title] {
+  margin: 0 0 0.4rem;
+  color: var(--prose-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Steps */
+
+.prose ol.steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.prose .step {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.5rem 2.75rem;
+  counter-increment: step;
+}
+
+.prose .step::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--prose-accent) 14%, transparent);
+  color: var(--prose-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  bottom: 0.35rem;
+  left: calc(0.875rem - 0.5px);
+  width: 1px;
+  background: var(--prose-border);
+}
+
+.prose .step > p {
+  margin: 0;
+  color: var(--prose-heading);
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.prose .step > div {
+  margin-top: 0.15rem;
+  color: var(--prose-muted);
+  font-size: 0.95em;
+}
+
+.prose .step > div > p {
+  margin: 0.4em 0 0;
+}
+
+.prose .step > div > :first-child {
+  margin-top: 0;
+}
+
+/* Cards and columns */
+
+.prose .card-group {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5em 0;
+}
+
+@media (min-width: 640px) {
+  .prose .card-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.prose .card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--prose-border);
+  border-radius: 0.75rem;
+  background: var(--prose-surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.prose a.card:hover {
+  border-color: var(--prose-accent);
+}
+
+.prose .card > img {
+  width: 100%;
+  border-radius: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.prose .card > div {
+  padding: 1rem 1.1rem;
+}
+
+.prose .card p {
+  margin: 0;
+  color: var(--prose-heading);
+  font-weight: 600;
+}
+
+.prose .card p > span {
+  margin-left: 0.25rem;
+  color: var(--prose-muted);
+}
+
+.prose .card div div {
+  margin-top: 0.25rem;
+  color: var(--prose-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Accordions */
+
+.prose .accordion-group {
+  margin: 1.5em 0;
+  border-top: 1px solid var(--prose-border);
+}
+
+.prose details.accordion {
+  margin: 0;
+  border-bottom: 1px solid var(--prose-border);
+}
+
+.prose :not(.accordion-group) > details.accordion:first-child,
+.prose :not(.accordion-group) > details.accordion {
+  border-top: 1px solid var(--prose-border);
+}
+
+.prose .accordion-group > details.accordion {
+  border-top: 0;
+}
+
+.prose .accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.9rem 0;
+  color: var(--prose-heading);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.prose .accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose .accordion summary svg {
+  flex-shrink: 0;
+  color: var(--prose-muted);
+  transition: transform 0.2s ease-out;
+}
+
+.prose .accordion[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.prose .accordion > div {
+  padding: 0 2.5rem 1.1rem 0;
+  color: var(--prose-muted);
+  font-size: 0.95em;
+}
+
+.prose .accordion > div > p {
+  margin: 0.5em 0 0;
+}
+
+.prose .accordion > div > :first-child {
+  margin-top: 0;
+}
+
+/* Code groups */
+
+.prose .code-group {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.5em 0;
+}
+
+.prose .code-group pre,
+.prose .tabs pre {
+  margin: 0;
+}
+
+/* Changelog <Update> */
+
+.prose section.update {
+  display: grid;
+  gap: 0.5rem;
+  margin: 2em 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--prose-border);
+}
+
+@media (min-width: 640px) {
+  .prose section.update {
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.prose section.update > div:first-child {
+  color: var(--prose-muted);
+  font-size: 0.875rem;
+}
+
+.prose section.update > div:first-child p {
+  margin: 0;
+}
+
+.prose section.update > div:first-child p:first-child {
+  color: var(--prose-heading);
+  font-weight: 600;
+}
+
+.prose section.update > div:last-child > :first-child {
+  margin-top: 0;
+}
+
+/* <Badge> */
+
+.prose span.not-prose {
+  display: inline-flex;
+  align-items: center;
+  height: 1.35rem;
+  padding: 0 0.45rem;
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, var(--prose-accent) 14%, transparent);
+  color: var(--prose-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* Interactive islands render as static HTML without their scripts. */
+
+.prose button:not([role="tab"]) {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--prose-border);
+  border-radius: 0.5rem;
+  background: var(--prose-surface);
+  color: var(--prose-heading);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.prose div.not-prose:has(> button) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5em 0;
+}
+
+/* Hosted-only chrome: section switcher and theme toggle. */
+
+.prose [data-site-areas] {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1.5em 0;
+}
+
+.prose [data-site-areas] a {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  color: var(--prose-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.prose [data-site-areas] a[aria-current="page"] {
+  background: var(--prose-surface);
+  color: var(--prose-heading);
+  font-weight: 600;
+}
+
+.prose .theme-switch {
+  display: none;
+}

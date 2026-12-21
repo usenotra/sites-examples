@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogIndex from "../../../components/BlogIndex.astro";
+import Base from "../../../layouts/Base.astro";
+import { allEntries, tags } from "../../../lib/notra";
+
+export const getStaticPaths = (async () => {
+  const entries = await allEntries("blog");
+  return (await tags()).map((tag) => ({
+    params: { tag: tag.slug },
+    props: { tag, entries: entries.filter((entry) => entry.tags.some((item) => item.slug === tag.slug)) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, entries } = Astro.props;
+---
+
+<Base title={`${tag.name} · Kestrel field notes`}>
+  <section class="intro">
+    <p class="eyebrow">Tag</p>
+    <h1>{tag.name}</h1>
+    <p class="lead">{tag.count} {tag.count === 1 ? "note" : "notes"}</p>
+  </section>
+  <BlogIndex entries={entries} page={1} totalPages={1} activeTag={tag.slug} />
+</Base>

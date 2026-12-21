@@ -1,0 +1,29 @@
+---
+import type { SiteContentEntrySummary } from "@usenotra/sdk/sites";
+import { formatDate, pathOf } from "../lib/notra";
+
+interface Props {
+  entry: SiteContentEntrySummary;
+  lead?: boolean;
+}
+
+const { entry, lead = false } = Astro.props;
+---
+
+<article class:list={["card", { "card-lead": lead }]}>
+  <a href={pathOf(entry.url)}>
+    <div class="card-cover">
+      {entry.image ? <img src={entry.image.url} alt={entry.image.alt ?? ""} loading="lazy" /> : <span aria-hidden="true" />}
+    </div>
+    <div class="card-body">
+      {entry.tags[0] && <p class="kicker">{entry.tags[0].name}</p>}
+      <h2>{entry.title}</h2>
+      {entry.excerpt && <p class="excerpt">{entry.excerpt}</p>}
+      <p class="meta">
+        {entry.authors.length > 0 && <span>{entry.authors.map((author) => author.name).join(" & ")}</span>}
+        <time datetime={entry.publishedAt}>{formatDate(entry.publishedAt)}</time>
+        <span>{entry.readingTimeMinutes} min</span>
+      </p>
+    </div>
+  </a>
+</article>

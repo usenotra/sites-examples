@@ -1,0 +1,98 @@
+---
+import "../styles/global.css";
+import "../styles/prose.css";
+
+interface Props {
+  title: string;
+  description?: string | null;
+  // Absolute. For entries this is seo.canonicalUrl, already on your frontend address.
+  canonical?: string;
+  robots?: string;
+  image?: string | null;
+  type?: string;
+  lang?: string;
+  alternates?: Array<{ locale: string; url: string }>;
+  jsonLd?: unknown;
+}
+
+const { title, description, canonical, robots, image, type = "website", lang = "en", alternates = [], jsonLd } = Astro.props;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.locale} href={alternate.url} />)}
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={canonicalUrl} />
+    {description && <meta property="og:description" content={description} />}
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />}
+  </head>
+  <body>
+    <header class="header">
+      <div class="shell header-inner">
+        <a class="brand" href="/blog">
+          <img src="/logo.svg" alt="" width="24" height="24" />
+          Kestrel
+        </a>
+        <nav aria-label="Main">
+          <a href="/blog" aria-current={Astro.url.pathname.startsWith("/blog") ? "page" : undefined}>Field notes</a>
+          <a href="/changelog" aria-current={Astro.url.pathname.startsWith("/changelog") ? "page" : undefined}>Changelog</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span>© 2026 Kestrel</span>
+        <span>Built with <a href="https://usenotra.com/docs/sites/headless/quickstart">Notra headless</a></span>
+      </div>
+    </footer>
+    <script>
+      // <Tabs> arrives as panels with a title each. Add a button per panel and show one at a time.
+      for (const root of document.querySelectorAll<HTMLElement>("[data-notra-tabs]")) {
+        const list = root.querySelector<HTMLElement>("[data-tablist]");
+        const panels = [...root.querySelectorAll<HTMLElement>("[data-notra-tab]")].filter(
+          (panel) => panel.closest("[data-notra-tabs]") === root,
+        );
+        if (!list || panels.length === 0) continue;
+        const buttons = panels.map((panel, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.role = "tab";
+          button.textContent = panel.dataset.title ?? `Tab ${index + 1}`;
+          panel.querySelector(":scope > [data-notra-tab-title]")?.remove();
+          button.addEventListener("click", () => select(index));
+          list.append(button);
+          return button;
+        });
+        const select = (selected: number) =>
+          buttons.forEach((button, index) => {
+            button.setAttribute("aria-selected", String(index === selected));
+            panels[index]!.hidden = index !== selected;
+          });
+        select(0);
+        root.dataset.ready = "";
+      }
+    </script>
+  </body>
+</html>

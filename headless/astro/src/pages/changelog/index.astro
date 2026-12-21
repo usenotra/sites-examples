@@ -1,0 +1,18 @@
+---
+import Release from "../../components/Release.astro";
+import Base from "../../layouts/Base.astro";
+import { allEntries } from "../../lib/notra";
+
+const releases = await allEntries("changelog");
+---
+
+<Base title="Changelog · Kestrel" description="Every Kestrel release, newest first.">
+  <section class="intro">
+    <p class="eyebrow">Changelog</p>
+    <h1>New in Kestrel</h1>
+    <p class="lead">Every release of the app, newest first.</p>
+  </section>
+  <div class="releases">
+    {releases.map((release) => <Release release={release} />)}
+  </div>
+</Base>
